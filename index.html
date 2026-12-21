@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LENSA Trensains — Lenshoot Vol.2 & Media Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+/* =========================================================================
+       Beranda Baru (Framed Hero + Orb + Stage Ellipse)
+    ========================================================================= */
+    .hero-ref-frame {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 48px);
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, #0c1f3d 0%, #0a1b2b 52%, #0b1919 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+
+    html:not(.dark) .hero-ref-frame {
+      background: linear-gradient(180deg, #eef4fa 0%, #e6f2ec 52%, #dcece2 100%);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 50px rgba(20, 45, 76, 0.12);
+    }
+.hero-orb-left,
+    .hero-orb-right,
+    .hero-stage-ellipse {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-orb-left {
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      top: -60px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.34) 0%, rgba(20, 184, 166, 0.22) 45%, transparent 72%);
+      filter: blur(28px);
+    }
+
+    .hero-orb-right {
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      top: -40px;
+      right: -90px;
+      background: radial-gradient(circle, rgba(153, 255, 0, 0.34) 0%, rgba(16, 185, 129, 0.22) 48%, transparent 72%);
+      filter: blur(24px);
+    }
+
+    .hero-orb-center {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      width: 520px;
+      height: 300px;
+      border-radius: 50%;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, rgba(132, 204, 22, 0.14) 50%, transparent 75%);
+      filter: blur(36px);
+    }
+    .hero-stage-ellipse {
+      width: 78%;
+      height: 150px;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(132, 204, 22, 0.22) 0%, rgba(132, 204, 22, 0.09) 48%, transparent 75%);
+      border-top: 1px solid rgba(166, 255, 0, 0.12);
+    }
+
+    .hero-cd-box {
+      width: 92px;
+      padding: 15px 10px 13px;
+      border-radius: 22px;
+      background: rgba(16, 29, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    html:not(.dark) .hero-cd-box {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 20px rgba(20, 45, 76, 0.08);
+    }
+
+    @media (max-width: 560px) {
+      .hero-cd-box {
+        width: 70px;
+        padding: 12px 6px 10px;
+      }
+    }
+  
+  /* =========================================================================
+       Theme Tokens (LENSA Palette: Navy #142d4c, Lime #99ff00, Gold #ffe600)
+    ========================================================================= */
+    :root {
+      --bg-base: #eef3f8;
+      --bg-deep: #dce6f2;
+      --text-primary: #09182b;
+      --text-secondary: rgba(9, 24, 43, 0.72);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-hover: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(20, 45, 76, 0.14);
+      --glass-shadow:
+        0 18px 42px -12px rgba(20, 45, 76, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --accent-lime: #7be000;
+      --accent-lime-glow: rgba(123, 224, 0, 0.28);
+      --seg-track: rgba(20, 45, 76, 0.08);
+      --seg-thumb: rgba(255, 255, 255, 0.95);
+    }
+
+    html.dark {
+      --bg-base: #06101c;
+      --bg-deep: #0b1e36;
+      --text-primary: #f5f9ff;
+      --text-secondary: rgba(226, 236, 248, 0.74);
+      --glass-bg: rgba(16, 37, 64, 0.56);
+      --glass-bg-hover: rgba(22, 50, 86, 0.76);
+      --glass-border: rgba(153, 255, 0, 0.18);
+      --glass-shadow:
+        0 22px 48px -14px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --accent-lime: #99ff00;
+      --accent-lime-glow: rgba(153, 255, 0, 0.24);
+      --seg-track: rgba(255, 255, 255, 0.07);
+      --seg-thumb: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 52%, var(--bg-base) 100%);
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    .text-secondary-theme {
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       Connected Gradient & Morphing Shapes (Up/Down, Scale & Morph Shift)
+    ========================================================================= */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(20, 45, 76, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 84% 24%, rgba(153, 255, 0, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 62%, rgba(255, 230, 0, 0.1) 0%, transparent 52%),
+        radial-gradient(circle at 24% 92%, rgba(20, 45, 76, 0.5) 0%, transparent 48%);
+    }
+
+    .morph-shape {
+      position: absolute;
+      filter: blur(54px);
+      will-change: transform, border-radius;
+    }
+
+    .shape-1 {
+      width: 340px;
+      height: 340px;
+      top: 6%;
+      left: -60px;
+      background: radial-gradient(circle at 35% 35%, rgba(153, 255, 0, 0.25), rgba(20, 45, 76, 0.55));
+      border-radius: 44% 56% 62% 38% / 42% 38% 62% 58%;
+      animation: shapeFloatMorphA 11s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 390px;
+      height: 390px;
+      top: 28%;
+      right: -90px;
+      background: radial-gradient(circle at 60% 40%, rgba(255, 230, 0, 0.18), rgba(20, 45, 76, 0.5));
+      border-radius: 58% 42% 37% 63% / 49% 61% 39% 51%;
+      animation: shapeFloatMorphB 13s ease-in-out infinite;
+    }
+
+    .shape-3 {
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      left: 22%;
+      background: radial-gradient(circle at 50% 50%, rgba(153, 255, 0, 0.18), rgba(14, 42, 74, 0.6));
+      border-radius: 41% 59% 52% 48% / 56% 43% 57% 44%;
+      animation: shapeFloatMorphC 12s ease-in-out infinite;
+    }
+
+    @keyframes shapeFloatMorphA {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) scale(0.95);
+        border-radius: 44% 56% 62% 38% / 42% 38% 62% 58%;
+      }
+      33% {
+        transform: translate3d(26px, -26px, 0) scale(1.08);
+        border-radius: 62% 38% 45% 55% / 55% 47% 53% 45%;
+      }
+      66% {
+        transform: translate3d(-14px, 24px, 0) scale(0.92);
+        border-radius: 36% 64% 58% 42% / 46% 60% 40% 54%;
+      }
+    }
+
+    @keyframes shapeFloatMorphB {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+        border-radius: 58% 42% 37% 63% / 49% 61% 39% 51%;
+      }
+      50% {
+        transform: translate3d(-32px, -28px, 0) scale(1.11);
+        border-radius: 39% 61% 55% 45% / 62% 38% 62% 38%;
+      }
+    }
+
+    @keyframes shapeFloatMorphC {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) scale(0.94);
+        border-radius: 41% 59% 52% 48% / 56% 43% 57% 44%;
+      }
+      50% {
+        transform: translate3d(22px, -26px, 0) scale(1.07);
+        border-radius: 59% 41% 38% 62% / 42% 58% 42% 58%;
+      }
+    }
+
+    /* =========================================================================
+       First-Entry Morphing Reveal Animations
+    ========================================================================= */
+    @keyframes morphEntryReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+    filter: blur(10px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+    .morph-entry {
+      opacity: 0;
+      animation: morphEntryReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .morph-d1 { animation-delay: 0.08s; }
+    .morph-d2 { animation-delay: 0.18s; }
+    .morph-d3 { animation-delay: 0.28s; }
+    .morph-d4 { animation-delay: 0.38s; }
+
+    /* =========================================================================
+       Glassmorphism & Camera Viewfinder Elements
+    ========================================================================= */
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-interactive {
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.34s ease;
+    }
+
+    .glass-interactive:hover {
+      transform: translateY(-3px) scale(1.01);
+      background: var(--glass-bg-hover);
+      border-color: rgba(153, 255, 0, 0.45);
+      box-shadow:
+        0 24px 50px -14px rgba(0, 0, 0, 0.45),
+        0 0 24px var(--accent-lime-glow);
+    }
+
+    .glass-interactive:active {
+      transform: scale(0.985);
+    }
+
+    .glass-featured {
+      border-color: rgba(153, 255, 0, 0.42);
+      box-shadow:
+        0 20px 46px -12px rgba(0, 0, 0, 0.48),
+        0 0 28px rgba(153, 255, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .arrow-nudge {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-interactive:hover .arrow-nudge {
+      transform: translateX(4px);
+    }
+
+    .rule-of-thirds {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      border-color: rgba(153, 255, 0, 0.72);
+    }
+
+    .vf-tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+    .vf-tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+    .vf-bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+    .vf-br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    @keyframes apertureSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .aperture-ring {
+      animation: apertureSpin 26s linear infinite;
+    }
+
+    @keyframes shutterFlashAnim {
+      0% { opacity: 0; }
+      18% { opacity: 0.82; }
+      100% { opacity: 0; }
+    }
+
+    .shutter-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(153, 255, 0, 0.25) 65%, transparent 100%);
+    }
+
+    .shutter-flash.is-flashing {
+      animation: shutterFlashAnim 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =========================================================================
+       Winding S-Curve Timeline ("Berlikuk-Likuk")
+    ========================================================================= */
+    .winding-node {
+      opacity: 0;
+      transform: translateY(22px) scale(0.95);
+      filter: blur(8px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .winding-node.is-winding-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+
+    @keyframes windingDash {
+      to { stroke-dashoffset: -140; }
+    }
+
+    .winding-line-animated {
+      stroke-dasharray: 11 8;
+      animation: windingDash 4.5s linear infinite;
+    }
+
+    /* =========================================================================
+       Prize Scroll & Money Count-Up Banner ("IDR 2.500.000,00")
+    ========================================================================= */
+    .prize-band {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(153, 255, 0, 0.16), transparent 65%),
+        linear-gradient(145deg, rgba(20, 45, 76, 0.88), rgba(7, 19, 33, 0.96));
+      border: 1px solid rgba(255, 230, 0, 0.28);
+      box-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    html:not(.dark) .prize-band {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(123, 224, 0, 0.2), transparent 65%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(226, 236, 248, 0.95));
+      border-color: rgba(20, 45, 76, 0.18);
+    }
+
+    .parchment-body {
+      background: linear-gradient(180deg, #e7d4b5 0%, #f6ebd4 48%, #dec59c 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.75),
+        inset 0 -3px 8px rgba(92, 58, 33, 0.35),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+      border-top: 2px solid rgba(255, 230, 0, 0.65);
+      border-bottom: 2px solid rgba(255, 230, 0, 0.65);
+    }
+
+    .parchment-roller {
+      background: linear-gradient(90deg, #4b2f1b 0%, #9b6a3e 38%, #d7a670 56%, #633e22 86%, #331e10 100%);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 235, 195, 0.45);
+    }
+
+    /* =========================================================================
+       Segmented Tabs & Explicit Panel Visibility
+    ========================================================================= */
+    .segmented-track {
+      background: var(--seg-track);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .segmented-indicator {
+      background: var(--seg-thumb);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), width 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .tab-panel {
+      display: none;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.is-visible-grid {
+      display: grid;
+    }
+
+    .tab-panel.is-visible-flex {
+      display: flex;
+    }
+
+    .tab-panel.is-entering {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+      filter: blur(7px);
+    }
+
+    .tab-panel.is-exiting {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      filter: blur(5px);
+      pointer-events: none;
+    }
+
+    .flow-line {
+      background: linear-gradient(180deg, rgba(153, 255, 0, 0.75), rgba(56, 189, 248, 0.65), rgba(255, 230, 0, 0.75));
+    }
+
+    .flow-step {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      filter: blur(6px);
+      transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+    }
+
+    .flow-step.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+
+    .flow-step.is-active-stage {
+      border-color: rgba(153, 255, 0, 0.55);
+      background-color: rgba(153, 255, 0, 0.08);
+    }
+
+    /* =========================================================================
+       Modal & Toast
+    ========================================================================= */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(4, 12, 24, 0.58);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      transition: opacity 0.32s ease, backdrop-filter 0.32s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-content {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: scale(0.92) translateY(14px);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .modal-backdrop.is-open .modal-content {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .toast {
+      transform: translate(-50%, 24px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(12, 29, 52, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(153, 255, 0, 0.32);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .toast.is-visible {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .morph-shape,
+      .morph-entry,
+      .aperture-ring,
+      .winding-line-animated {
+        animation: none !important;
+      }
+      .morph-entry,
+      .winding-node,
+      .flow-step {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+	/* Fix responsif agar rapi di semua ukuran layar HP */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Mencegah tab bar meluber keluar kotak di HP */
+[role="tablist"] {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  gap: 4px !important;
+}
+
+[role="tablist"] button,
+[role="tablist"] [role="tab"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal !important;
+  word-break: break-word;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  [role="tablist"] button,
+  [role="tablist"] [role="tab"] {
+    font-size: 11px !important;
+    padding: 8px 6px !important;
+  }
+
+  /* Mencegah spasi renggang (bolong) di paragraf HP */
+  p {
+    text-align: left !important;
+  }
+
+  /* Agar jarak kanan-kiri kartu pas di HP kecil maupun besar */
+  main, section {
+    max-width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="shutterFlash" class="shutter-flash" aria-hidden="true"></div>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="morph-shape shape-1"></div>
+    <div class="morph-shape shape-2"></div>
+    <div class="morph-shape shape-3"></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 flex flex-col gap-10 sm:gap-14">
+
+    <!-- 1. Top Glass Navbar -->
+   <header class="morph-entry morph-d1 glass-surface rounded-3xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 sticky top-3 sm:top-4 z-40">
+      <!-- Kiri: Logo & Nama -->
+      <a href="#top-hero" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center overflow-hidden">
+         <img
+                src="https://drive.google.com/thumbnail?id=1p2JI_d3_DvUccLIvQ-uEGlOoEi9LK7aY&sz=w1000"
+                alt="Logo LENSA Trensains Senior High School"
+                class="w-full h-full object-cover rounded-full"
+              />
+        </span>
+        <span class="font-display text-sm sm:text-base font-extrabold tracking-tight">LENSA.</span>
+      </a>
+
+    <!-- Tengah: Menu Navigasi -->
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-secondary-theme" aria-label="Navigasi Utama">
+        <button type="button" data-jump-scroll="top-hero" class="hover:text-[var(--text-primary)] transition-colors">Beranda</button>
+        <button type="button" data-jump-scroll="showcase-timeline" class="hover:text-[var(--text-primary)] transition-colors">Alur Lomba</button>
+        <button
+          type="button"
+          data-jump-scroll="hub-section"
+          data-open-tab="links"
+          class="hover:text-[var(--text-primary)] transition-colors"
+        >Guide Book</button>
+        <button
+          type="button"
+          data-jump-scroll="hub-section"
+          data-open-tab="event"
+          class="hover:text-[var(--text-primary)] transition-colors"
+        >Pendaftaran/Pengumpulan</button>
+        <button
+          type="button"
+          data-jump-scroll="hub-section"
+          data-open-tab="about"
+          class="hover:text-[var(--text-primary)] transition-colors"
+        >Tentang LENSA</button>
+      </nav>
+
+     <!-- Kanan: Tema -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Ganti Tema Terang atau Gelap"
+          class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4 hidden dark:block text-[#ffe600]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-[#142d4c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+   
+
+<!-- 1 & 2. Beranda Baru (Navbar + Hero dalam Frame) -->
+   <div id="top-hero" class="hero-ref-frame morph-entry morph-d1">
+      <div class="hero-orb-left" aria-hidden="true"></div>
+      <div class="hero-orb-right" aria-hidden="true"></div>
+      <div class="hero-orb-center" aria-hidden="true"></div>
+      <div class="hero-stage-ellipse" aria-hidden="true"></div>
+
+      <!-- Navbar -->
+      
+      <!-- Isi Tengah Beranda -->
+      <section class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 py-12">
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.08] tracking-[-0.03em]">
+          <span class="block text-[#a6ff00] dark:text-[#a6ff00] text-lime-600">Lenshoot</span>
+          <span class="block mt-1">Vol.2 Competition</span>
+        </h1>
+		
+        <div class="mt-6 max-w-2xl text-sm sm:text-base text-secondary-theme leading-relaxed text-justify space-y-4">
+          <p class="indent-8">
+            Foto yang jujur bukan sekadar gambar, melainkan media komunikasi visual yang ampuh menyuarakan realitas, menggugah empati serta kepedulian terhadap isu sosial, dan menjadi dokumen visual yang sahih. Di tengah maraknya rekayasa citra digital dan kecerdasan buatan (AI) yang mengaburkan batas kenyataan dan manipulasi sehingga berpotensi mengikis orisinalitas serta nilai autentik fotografi, <strong>Organisasi Lensa SMA Trensains Tebuireng</strong> menyelenggarakan <strong>LENSHOOT VOL. 2 2026</strong> bertema <strong>&quot;Lens on Society&quot;</strong>.
+          </p>
+          <p class="indent-8">
+            Kompetisi fotografi ini <strong>terbuka untuk SMA Sederajat dan gratis</strong>, mengajak peserta menyoroti beragam isu sosial dengan menekankan penuh pada orisinalitas visual tanpa manipulasi AI. Melalui <strong>&quot;Lens on Society&quot;</strong>, publik diberi ruang seluas-luasnya memakai berbagai jenis kamera—termasuk <em>smartphone</em>—untuk menjadi &quot;mata&quot; masyarakat dalam menangkap, mendokumentasikan, dan merefleksikan kebenaran di sekitar kita secara apa adanya.
+          </p>
+        </div>
+
+      </section>
+
+      </div>
+	   
+    <!-- 3. Framed Photo Showcase + Winding S-Curve Timeline -->
+    <section id="showcase-timeline" class="morph-entry morph-d3 glass-surface rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 flex flex-col gap-10 relative overflow-hidden scroll-mt-20">
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#99ff00]">Viewfinder Gallery</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Galeri Vol 1</h2>
+          </div>
+        </div>
+
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-center">
+          <!-- Foto 1 (Juara 1) -->
+          <div class="glass-surface glass-interactive rounded-2xl p-2.5 overflow-hidden">
+            <div class="rounded-xl overflow-hidden bg-white/5">
+              <img src="https://drive.google.com/thumbnail?id=10ineJftIdhYSf0j-acK_3KilExZlI54P&sz=w1000" alt="Juara 1 - Jejak Cahaya" class="w-full h-auto block" />
+            </div>
+          </div>
+
+          <!-- Foto 2 (Juara 2) -->
+          <div class="glass-surface glass-interactive rounded-2xl p-2.5 overflow-hidden">
+            <div class="rounded-xl overflow-hidden bg-white/5">
+              <img src="https://drive.google.com/thumbnail?id=1OWVVIhDca_B4w06BkqgdFjN2AYSUAdXQ&sz=w1000" alt="Juara 2 - Keindahan Gunung Bromo" class="w-full h-auto block" />
+            </div>
+          </div>
+
+          <!-- Foto 3 (Juara 3) -->
+          <div class="glass-surface glass-interactive rounded-2xl p-2.5 overflow-hidden">
+            <div class="rounded-xl overflow-hidden bg-white/5">
+              <img src="https://drive.google.com/thumbnail?id=1Fd7iyuNcMSvkT1gllX9I7XAY4WEpMGET&sz=w1000" alt="Juara 3 - Leaping Towards the Serenity" class="w-full h-auto block" />
+            </div>
+          </div>
+        </div>
+		
+      <div id="windingTimelineWrap" class="pt-2">
+        <div class="text-center mb-7">
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight mt-1">RUNDOWN Lenshoot Vol.2</h3>
+        </div>
+
+        <div class="relative py-2">
+          <svg
+            viewBox="0 0 800 540"
+            fill="none"
+            class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 210 64 C 480 64, 590 95, 590 185 C 590 275, 210 235, 210 322 C 210 409, 590 395, 590 476"
+              stroke="rgba(153, 255, 0, 0.22)"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <path
+              class="winding-line-animated"
+              d="M 210 64 C 480 64, 590 95, 590 185 C 590 275, 210 235, 210 322 C 210 409, 590 395, 590 476"
+              stroke="url(#lensaSCurveGrad)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <defs>
+              <linearGradient id="lensaSCurveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#99ff00" />
+                <stop offset="50%" stop-color="#ffe600" />
+                <stop offset="100%" stop-color="#99ff00" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="relative z-10 flex flex-col gap-5 md:gap-6">
+            <div class="winding-node md:w-[54%] md:mr-auto glass-surface rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-[#99ff00] text-[#071321] font-extrabold text-sm flex items-center justify-center shrink-0 ring-4 ring-[#99ff00]/20">
+                1
+              </div>
+              <div>
+                <span class="text-sm sm:text-[15px] font-mono font-semibold uppercase tracking-wider text-[#99ff00]">20 January 2027 - 25 February 2027</span>
+                <h4 class="text-sm sm:text-base font-bold tracking-tight mt-0.5">Pendaftaran Lomba Lenshoot Vol 2</h4>
+                <p class="text-xs text-secondary-theme mt-1 leading-relaxed">
+                  Pelajari panduan, ketentuan teknis, lalu lengkapi formulir registrasi Lenshoot Vol.2.
+                </p>
+              </div>
+            </div>
+
+            <div class="winding-node md:w-[54%] md:ml-auto glass-surface rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-[#ffe600] text-[#071321] font-extrabold text-sm flex items-center justify-center shrink-0 ring-4 ring-[#ffe600]/20">
+                2
+              </div>
+              <div>
+                <span class="text-sm sm:text-[15px] font-mono font-semibold uppercase tracking-wider text-[#ffe600]">27 February 2027 - 10 Maret 2027</span>
+                <h4 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Pengumpulan Karya</h4>
+                <p class="text-sm text-secondary-theme mt-1 leading-relaxed">
+                  Unggah karya fotografi terbaikmu sesuai tema dan ketentuan sebelum batas waktu berakhir.
+                </p>
+              </div>
+            </div>
+
+            <div class="winding-node md:w-[54%] md:mr-auto glass-surface rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#99ff00] to-[#ffe600] text-[#071321] font-extrabold text-sm flex items-center justify-center shrink-0 ring-4 ring-[#99ff00]/20">
+                3
+              </div>
+              <div>
+                <span class="text-sm sm:text-[15px] font-mono font-semibold uppercase tracking-wider text-[#99ff00]">10 Maret 2027 - 31 Maret 2027</span>
+                <h4 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Penjurian</h4>
+                <p class="text-sm text-secondary-theme mt-1 leading-relaxed">
+                  Tahap seleksi dan penilaian seluruh karya peserta oleh dewan juri Lenshoot Vol.2.
+                </p>
+              </div>
+            </div>
+
+            <div class="winding-node md:w-[54%] md:ml-auto glass-surface rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-[#99ff00] text-[#071321] font-extrabold text-sm flex items-center justify-center shrink-0 ring-4 ring-[#ffe600]/20">
+                4
+              </div>
+<div>
+                <span class="text-sm sm:text-[15px] font-mono font-semibold uppercase tracking-wider text-[#ffe600]">1 April 2027 - 2 April 2027</span>
+                <h4 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Pengumuman Juara &amp; Pengiriman Hadiah</h4>
+                <p class="text-sm text-secondary-theme mt-1 leading-relaxed">
+                  Pengumuman pemenang serta proses pengiriman apresiasi dan hadiah Lenshoot Vol.2.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Grand Prize Scroll Banner ("IDR 2.500.000,00") -->
+    <section id="prize-section" class="morph-entry morph-d3 prize-band rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 text-center flex flex-col items-center gap-4 scroll-mt-20">
+      <span class="text-xs sm:text-sm italic font-serif text-[#ffe600]">Total Apresiasi &amp; Hadiah</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight -mt-2">Lenshoot Vol.2</h2>
+
+      <div class="w-full max-w-2xl flex items-center justify-center my-1">
+        <span class="parchment-roller w-3.5 sm:w-5 h-16 sm:h-20 rounded-full -mr-1.5 z-10 shrink-0" aria-hidden="true"></span>
+        <div class="parchment-body flex-1 py-4 sm:py-5 px-4 sm:px-8 rounded-md flex items-baseline justify-center gap-2 sm:gap-3 overflow-hidden">
+          <span class="text-xs sm:text-base font-serif font-bold tracking-wider text-stone-700 shrink-0">IDR</span>
+          <span
+            id="prizeMoneyCounter"
+            data-target="2500000"
+            class="text-2xl sm:text-4xl md:text-[42px] font-serif font-bold tracking-tight tabular-nums text-[#142d4c] select-none"
+          >2.500.000,00</span>
+        </div>
+        <span class="parchment-roller w-3.5 sm:w-5 h-16 sm:h-20 rounded-full -ml-1.5 z-10 shrink-0" aria-hidden="true"></span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-secondary-theme max-w-xl leading-relaxed">
+        Raih penghargaan, publikasi karya pada kanal resmi LENSA Trensains, dan sertifikat bagi seluruh peserta terdaftar.
+      </p>
+    </section>
+
+    <!-- 5. Interactive Hub & About Section -->
+    <main id="hub-section" class="morph-entry morph-d4 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start w-full scroll-mt-20">
+      <aside class="md:col-span-5 md:sticky md:top-20 w-full">
+        <div class="glass-surface rounded-3xl p-6 sm:p-7 flex flex-col items-center text-center md:items-start md:text-left">
+          <div class="relative mb-5">
+            <div class="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-[#99ff00]/30 via-[#142d4c]/30 to-[#ffe600]/25 blur-xl" aria-hidden="true"></div>
+            <div class="relative w-28 h-28 md:w-32 md:h-32 rounded-full p-1 bg-white shadow-2xl ring-1 ring-white/40 flex items-center justify-center overflow-hidden">
+              <img
+                src="https://drive.google.com/thumbnail?id=1p2JI_d3_DvUccLIvQ-uEGlOoEi9LK7aY&sz=w1000"
+                alt="Logo LENSA Trensains Senior High School"
+                class="w-full h-full object-cover rounded-full"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center md:justify-start gap-2">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">LensaOnline</h2>
+            <span title="Akun Resmi Organisasi" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#99ff00]/20 text-lime-600 dark:text-[#99ff00] shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 13l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 24l-2.4-2.1-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 13l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 14.3l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4 3.4 3.4z"/>
+              </svg>
+            </span>
+          </div>
+
+          <p class="mt-1.5 text-sm font-semibold text-lime-700 dark:text-[#99ff00]">
+            Lembaran Tinta Anak Sains — Discover Through The Lens.
+          </p>
+
+          <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-secondary-theme">
+            Documentation <span class="opacity-50">|</span> Editing <span class="opacity-50">|</span> Journalistic<span class="opacity-50">|</span> Wall Magazine <span class="opacity-50"></span>
+          </p>
+
+          <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium">
+            <span>Organization of <strong>@trens_edu</strong></span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-2 w-full">
+            <a
+              href="https://www.instagram.com/lensa.online/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full glass-surface glass-interactive text-xs sm:text-[13px] font-semibold"
+            >
+              <svg class="w-4 h-4 shrink-0 text-[#ffe600]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>@lensa.online</span>
+            </a>
+
+            <button
+              id="shareBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full glass-surface glass-interactive text-xs sm:text-[13px] font-semibold"
+            >
+              <svg class="w-3.5 h-3.5 text-[#99ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" x2="12" y1="2" y2="15"></line>
+              </svg>
+              <span>Salin Link</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="md:col-span-7 flex flex-col gap-5 w-full">
+       <nav class="segmented-track relative p-1.5 rounded-full grid grid-cols-3 w-full" role="tablist" aria-label="Navigasi Hub">
+          <div id="tabIndicator" class="segmented-indicator absolute top-1.5 bottom-1.5 left-1.5 rounded-full" aria-hidden="true"></div>
+
+          <button type="button" role="tab" aria-selected="true" data-tab="about" class="tab-btn relative z-10 py-2.5 text-xs sm:text-[13px] font-semibold tracking-tight transition-colors duration-300">
+            Tentang
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="links" class="tab-btn relative z-10 py-2.5 text-xs sm:text-[13px] font-semibold tracking-tight text-secondary-theme transition-colors duration-300">
+            Guide Book
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="event" class="tab-btn relative z-10 py-2.5 text-xs sm:text-[13px] font-semibold tracking-tight text-secondary-theme transition-colors duration-300">
+           <span class="sm:hidden">Daftar & Kumpul</span>
+<span class="hidden sm:inline">Pendaftaran/Pengumpulan</span>
+          </button>
+        </nav>
+
+        <div class="relative min-h-[300px]">
+          <div id="panel-links" class="tab-panel grid-cols-1 gap-3.5" role="tabpanel">
+            <a
+              href="https://drive.google.com/drive/folders/10aA48wFYc6tDQvl07K-1c-s-86sdufkY?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shutter-trigger glass-surface glass-featured glass-interactive w-full text-left p-5 rounded-2xl flex items-center gap-4 relative overflow-hidden"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-[#99ff00]/20 border border-[#99ff00]/45 flex items-center justify-center shrink-0 text-lime-600 dark:text-[#99ff00]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[15.5px] font-bold tracking-tight">Guide Book Lenshoot Vol.2</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#99ff00]/20 text-lime-700 dark:text-[#99ff00] border border-[#99ff00]/40 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#99ff00] animate-pulse"></span>
+                    Drive
+                  </span>
+                </div>
+                <p class="text-[13px] text-secondary-theme mt-0.5">Klik untuk membuka folder panduan, syarat &amp; ketentuan di Google Drive</p>
+              </div>
+              <svg class="arrow-nudge w-5 h-5 text-lime-600 dark:text-[#99ff00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+           </a>
+          </div>
+
+         <div id="panel-event" class="tab-panel flex-col gap-3.5" role="tabpanel">
+            <!-- Tombol Pendaftaran -->
+            <a
+              href="#"
+              class="shutter-trigger glass-surface glass-featured glass-interactive w-full text-left p-5 rounded-2xl flex items-center gap-4 relative overflow-hidden"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-[#99ff00]/20 border border-[#99ff00]/45 flex items-center justify-center shrink-0 text-lime-600 dark:text-[#99ff00]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[15.5px] font-bold tracking-tight">Pendaftaran Lenshoot Vol.2</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#99ff00]/20 text-lime-700 dark:text-[#99ff00] border border-[#99ff00]/40 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#99ff00] animate-pulse"></span>
+                    Segera
+                  </span>
+                </div>
+                <p class="text-[13px] text-secondary-theme mt-0.5">20 January 2027 - 25 February 2027 • Link pendaftaran menyusul</p>
+              </div>
+              <svg class="arrow-nudge w-5 h-5 text-lime-600 dark:text-[#99ff00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+
+            <!-- Tombol Pengumpulan Karya -->
+            <a
+              href="#"
+              class="shutter-trigger glass-surface glass-interactive w-full text-left p-5 rounded-2xl flex items-center gap-4 relative overflow-hidden"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-[#ffe600]/15 border border-[#ffe600]/40 flex items-center justify-center shrink-0 text-[#ffe600]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[15.5px] font-bold tracking-tight">Pengumpulan Karya Lenshoot Vol.2</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#ffe600]/15 text-[#ffe600] border border-[#ffe600]/35 shrink-0">
+                    Segera
+                  </span>
+                </div>
+                <p class="text-[13px] text-secondary-theme mt-0.5">27 February 2027 - 10 Maret 2027 • Link pengumpulan menyusul</p>
+              </div>
+              <svg class="arrow-nudge w-5 h-5 text-[#ffe600] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div id="panel-about" class="tab-panel is-visible-flex flex-col gap-3.5" role="tabpanel">
+            <div class="text-[14px] leading-relaxed text-secondary-theme space-y-3 text-justify">
+                <p class="indent-8">
+                  <strong class="text-[var(--text-primary)]">LENSA</strong> merupakan organisasi media dan kreativitas siswa di bawah naungan <strong class="text-[var(--text-primary)]">Trensains Senior High School</strong> yang menjadi wadah bagi siswa untuk mengembangkan potensi, menyalurkan ide, serta mengekspresikan kreativitas melalui dunia media.
+                </p>
+                <p class="indent-8">
+                  Bergerak di bidang jurnalistik, fotografi, videografi, desain dan editing, podcasting, serta penerbitan majalah sekolah, <strong class="text-[var(--text-primary)]">LENSA</strong> hadir untuk mengabadikan cerita, menyuarakan gagasan, menyajikan informasi, dan mendokumentasikan berbagai aktivitas serta karya siswa. Lebih dari sekadar media publikasi, <strong class="text-[var(--text-primary)]">LENSA</strong> menjadi ruang kolaborasi, eksplorasi, dan apresiasi <strong class="text-[var(--text-primary)]"> Siswa Trensians Senior High School</strong> dalam berkarya dan menyampaikan perspektif.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                  <p class="text-base font-bold text-[#ffe600]">Vol.2</p>
+                  <p class="text-[11.5px] text-secondary-theme mt-0.5">Lenshoot</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                  <p class="text-base font-bold text-lime-600 dark:text-[#99ff00]">Resmi</p>
+                  <p class="text-[11.5px] text-secondary-theme mt-0.5">@trens_edu</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="morph-entry morph-d4 text-center pt-2 pb-2">
+      <p class="text-[12.5px] text-secondary-theme tracking-tight">
+        © 2026 LENSA — Trensains Senior High School.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Interactive Morph Modal -->
+  <div id="actionModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content w-full max-w-[400px] rounded-3xl p-6 flex flex-col gap-4 relative">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div>
+        <span id="modalBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-[#99ff00]/20 text-lime-700 dark:text-[#99ff00] border border-[#99ff00]/35">
+          Info
+        </span>
+        <h3 id="modalTitle" class="font-display text-lg font-bold tracking-tight mt-2.5 pr-6">Judul Tautan</h3>
+        <p id="modalDesc" class="text-[13.5px] leading-relaxed text-secondary-theme mt-2">Deskripsi tautan.</p>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button
+          id="modalCtaBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#99ff00] text-[#071321] text-[13.5px] font-extrabold tracking-tight hover:brightness-105 transition-all active:scale-[0.98]"
+        >
+          Lanjutkan
+        </button>
+        <button
+          id="modalDismissBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-[13px] font-medium transition-colors"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-full flex items-center gap-2 text-[12.5px] font-semibold">
+    <svg class="w-4 h-4 text-[#99ff00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Tautan disalin!</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let audioCtx = null;
+
+      function getAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+        document.addEventListener(
+          evt,
+          function () {
+            getAudioContext();
+          },
+          { once: true, passive: true }
+        );
+      });
+
+      function playTone(freqStart, freqEnd, duration, type, volume, delay) {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const start = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freqStart, start);
+          if (freqEnd && freqEnd !== freqStart) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(24, freqEnd), start + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(volume || 0.12, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + duration + 0.02);
+        } catch (err) {
+          // Ignore audio restrictions safely
+        }
+      }
+
+      function playShutterSound() {
+        playTone(1320, 410, 0.06, 'triangle', 0.14, 0);
+        playTone(680, 260, 0.075, 'sine', 0.1, 0.03);
+      }
+
+      const toastEl = document.getElementById('toast');
+      const toastTextEl = document.getElementById('toastText');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      const shutterFlashEl = document.getElementById('shutterFlash');
+      document.querySelectorAll('.shutter-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playShutterSound();
+          if (!shutterFlashEl) return;
+          shutterFlashEl.classList.remove('is-flashing');
+          void shutterFlashEl.offsetWidth;
+          shutterFlashEl.classList.add('is-flashing');
+        });
+      });
+
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const deadlineMs = Date.now() + (10 * 86400 + 12 * 3600 + 52 * 60 + 8) * 1000;
+
+      function renderCountdown() {
+        if (!cdDays || !cdHours || !cdMinutes || !cdSeconds) return;
+        const diff = Math.max(0, deadlineMs - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMinutes.textContent = String(m).padStart(2, '0');
+        cdSeconds.textContent = String(s).padStart(2, '0');
+      }
+
+      renderCountdown();
+      setInterval(renderCountdown, 1000);
+
+      document.querySelectorAll('[data-jump-scroll]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playTone(460, 680, 0.09, 'sine', 0.11, 0);
+          const targetId = btn.getAttribute('data-jump-scroll');
+          const targetTab = btn.getAttribute('data-open-tab');
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (targetTab) {
+            const tabBtn = document.querySelector('.tab-btn[data-tab="' + targetTab + '"]');
+            if (tabBtn) tabBtn.click();
+          }
+        });
+      });
+
+      const windingWrap = document.getElementById('windingTimelineWrap');
+      const windingNodes = Array.from(document.querySelectorAll('.winding-node'));
+      let windingRevealed = false;
+
+      function revealWindingTimeline() {
+        if (windingRevealed) return;
+        windingRevealed = true;
+        windingNodes.forEach(function (node, idx) {
+          setTimeout(function () {
+            node.classList.add('is-winding-visible');
+            playTone(430 + idx * 85, (430 + idx * 85) * 1.2, 0.09, 'sine', 0.08, 0);
+          }, idx * 220);
+        });
+      }
+
+      if (windingWrap && 'IntersectionObserver' in window) {
+        const windingObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                revealWindingTimeline();
+                windingObs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        windingObs.observe(windingWrap);
+      } else {
+        revealWindingTimeline();
+      }
+
+      const prizeSection = document.getElementById('prize-section');
+      const prizeCounter = document.getElementById('prizeMoneyCounter');
+      let prizeAnimated = false;
+
+      function formatIDR(num) {
+        const safe = Math.max(0, Number(num) || 0);
+        const whole = Math.floor(safe);
+        const cents = Math.round((safe - whole) * 100);
+        const wholeStr = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return wholeStr + ',' + String(cents).padStart(2, '0');
+      }
+
+      function runPrizeCounter() {
+        if (!prizeCounter || prizeAnimated) return;
+        prizeAnimated = true;
+        const target = Number(prizeCounter.getAttribute('data-target') || 2500000);
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          prizeCounter.textContent = formatIDR(target * eased);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            prizeCounter.textContent = formatIDR(target);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      if (prizeSection && 'IntersectionObserver' in window) {
+        const prizeObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                runPrizeCounter();
+                prizeObs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        prizeObs.observe(prizeSection);
+      } else {
+        runPrizeCounter();
+      }
+
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          playTone(620, 440, 0.09, 'sine', 0.1, 0);
+          document.documentElement.classList.toggle('dark');
+          const darkNow = document.documentElement.classList.contains('dark');
+          showToast(darkNow ? 'Mode Gelap aktif' : 'Mode Terang aktif');
+        });
+      }
+
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabIndicator = document.getElementById('tabIndicator');
+      const stageCounterText = document.getElementById('stageCounterText');
+      const panels = {
+        links: document.getElementById('panel-links'),
+        event: document.getElementById('panel-event'),
+        about: document.getElementById('panel-about'),
+      };
+
+      let currentTab = 'about';
+      let isTabAnimating = false;
+      let stageTimers = [];
+
+      function clearStageTimers() {
+        stageTimers.forEach(function (id) {
+          clearTimeout(id);
+        });
+        stageTimers = [];
+      }
+
+      function revealAlurSteps() {
+        clearStageTimers();
+        const steps = Array.from(document.querySelectorAll('#panel-event .flow-step'));
+        steps.forEach(function (step) {
+          step.classList.remove('is-revealed', 'is-active-stage');
+        });
+        if (stageCounterText) {
+          stageCounterText.textContent = 'Memuat tahapan 0/' + steps.length + '...';
+        }
+        steps.forEach(function (step, idx) {
+          const timerId = setTimeout(function () {
+            steps.forEach(function (s) {
+              s.classList.remove('is-active-stage');
+            });
+            step.classList.add('is-revealed', 'is-active-stage');
+            if (stageCounterText) {
+              stageCounterText.textContent = 'Tahap ' + (idx + 1) + ' dari ' + steps.length + ' muncul';
+            }
+            playTone(460 + idx * 90, (460 + idx * 90) * 1.25, 0.1, 'sine', 0.1, 0);
+          }, 160 + idx * 380);
+          stageTimers.push(timerId);
+        });
+      }
+
+      function syncTabIndicator(activeBtn) {
+        if (!tabIndicator || !activeBtn) return;
+        tabIndicator.style.width = activeBtn.offsetWidth + 'px';
+        tabIndicator.style.transform = 'translateX(' + (activeBtn.offsetLeft - 6) + 'px)';
+      }
+
+      window.addEventListener('load', function () {
+        const selected = document.querySelector('.tab-btn[aria-selected="true"]');
+        if (selected) syncTabIndicator(selected);
+      });
+
+      window.addEventListener('resize', function () {
+        const selected = document.querySelector('.tab-btn[aria-selected="true"]');
+        if (selected) syncTabIndicator(selected);
+      });
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextTab = btn.getAttribute('data-tab');
+          if (!nextTab || nextTab === currentTab || isTabAnimating) return;
+
+          const fromPanel = panels[currentTab];
+          const toPanel = panels[nextTab];
+          if (!fromPanel || !toPanel) return;
+
+          isTabAnimating = true;
+          playTone(440, 660, 0.09, 'triangle', 0.11, 0);
+
+          tabButtons.forEach(function (b) {
+            const isSelected = b === btn;
+            b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            b.classList.toggle('text-secondary-theme', !isSelected);
+          });
+          syncTabIndicator(btn);
+
+          fromPanel.classList.add('is-exiting');
+
+          setTimeout(function () {
+            fromPanel.classList.remove('is-visible-grid', 'is-visible-flex', 'is-exiting');
+            toPanel.classList.add(
+              nextTab === 'links' ? 'is-visible-grid' : 'is-visible-flex',
+              'is-entering'
+            );
+            void toPanel.offsetWidth;
+
+            requestAnimationFrame(function () {
+              toPanel.classList.remove('is-entering');
+              currentTab = nextTab;
+              isTabAnimating = false;
+              if (nextTab === 'event') {
+                revealAlurSteps();
+              } else {
+                clearStageTimers();
+              }
+            });
+          }, 240);
+        });
+      });
+
+      const shareBtn = document.getElementById('shareBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          playTone(560, 740, 0.08, 'sine', 0.1, 0);
+          const urlToCopy =
+            window.location.href && window.location.href.startsWith('http')
+              ? window.location.href
+              : 'https://www.instagram.com/lensa.online/';
+          const input = document.createElement('input');
+          document.body.appendChild(input);
+          input.value = urlToCopy;
+          input.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {
+            // Safe fallback
+          }
+          document.body.removeChild(input);
+          showToast('Tautan LENSA disalin!');
+        });
+      }
+	  
+	  const shareBtnNav = document.getElementById('shareBtnNav');
+      if (shareBtnNav && shareBtn) {
+        shareBtnNav.addEventListener('click', function () {
+          shareBtn.click();
+        });
+      }
+
+      const actionModal = document.getElementById('actionModal');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalCtaBtn = document.getElementById('modalCtaBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDismissBtn = document.getElementById('modalDismissBtn');
+
+      function openModal(data) {
+        if (!actionModal) return;
+        playTone(420, 680, 0.11, 'sine', 0.11, 0);
+        if (modalBadge) modalBadge.textContent = data.badge || 'Informasi';
+        if (modalTitle) modalTitle.textContent = data.title || 'LENSA Trensains';
+        if (modalDesc) modalDesc.textContent = data.desc || '';
+        if (modalCtaBtn) modalCtaBtn.textContent = data.cta || 'Lanjutkan';
+        actionModal.classList.add('is-open');
+        actionModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        if (!actionModal) return;
+        playTone(540, 340, 0.08, 'sine', 0.09, 0);
+        actionModal.classList.remove('is-open');
+        actionModal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.open-modal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal({
+            badge: btn.getAttribute('data-modal-badge'),
+            title: btn.getAttribute('data-modal-title'),
+            desc: btn.getAttribute('data-modal-desc'),
+            cta: btn.getAttribute('data-modal-cta'),
+          });
+        });
+      });
+
+      if (modalCtaBtn) {
+        modalCtaBtn.addEventListener('click', function () {
+          closeModal();
+          showToast('Silakan tautkan URL resmi dokumen atau kontak panitia.');
+        });
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modalDismissBtn) modalDismissBtn.addEventListener('click', closeModal);
+
+      if (actionModal) {
+        actionModal.addEventListener('click', function (e) {
+          if (e.target === actionModal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && actionModal && actionModal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
