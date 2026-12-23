@@ -1625,6 +1625,20 @@ let observersStarted = false;
    const introEnterBtn = document.getElementById('introEnterBtn');
    let introDismissed = false;
 
+const bgMusic = new Audio('backsound.mp3');
+bgMusic.preload = 'auto';
+bgMusic.loop = true;
+bgMusic.volume = 0.12; // Volume pelan (12%) agar efek tombol tetap jelas
+
+function startBacksound() {
+  bgMusic.play().catch(function (err) {
+    console.log('Backsound gagal diputar:', err);
+  });
+}
+const bgMusic = new Audio('backsound.mp3');
+bgMusic.preload = 'auto';
+bgMusic.loop = true;
+bgMusic.volume = 0.12;
    function enterExperience() {
      if (introDismissed) return;
      introDismissed = true;
@@ -1633,6 +1647,7 @@ let observersStarted = false;
      const launch = function () {
        playShutterSound();
        triggerShutterFlash();
+	   bgMusic.play().catch(function () {});
      };
 
      if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
