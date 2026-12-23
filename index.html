@@ -1331,7 +1331,7 @@ html, body {
           Tutup
         </button>
       </div>
-    </div>
+    </div>	
   </div>
 
   <!-- Toast Notification -->
@@ -1412,9 +1412,20 @@ function playShutterSound() {
     console.log('Audio shutter gagal diputar:', err);
   }
 }
-	  // SFX Klik Universal untuk semua tombol & link
+	 // SFX Klik Universal untuk semua tombol & link
+   const clickAudio = new Audio('tombol.mp3');
+   clickAudio.preload = 'auto';
+   clickAudio.volume = 0.7;
+
    function playClickSound() {
-     playTone(760, 520, 0.045, 'triangle', 0.07, 0);
+     try {
+       clickAudio.currentTime = 0;
+       clickAudio.play().catch(function (err) {
+         console.log('Audio tombol gagal diputar:', err);
+       });
+     } catch (err) {
+       console.log('Audio tombol gagal diputar:', err);
+     }
    }
 
    document.addEventListener('click', function (e) {
@@ -1494,17 +1505,31 @@ function playShutterSound() {
       const windingNodes = Array.from(document.querySelectorAll('.winding-node'));
       let windingRevealed = false;
 
-      function revealWindingTimeline() {
-        if (windingRevealed) return;
-        windingRevealed = true;
-        windingNodes.forEach(function (node, idx) {
-          setTimeout(function () {
-            node.classList.add('is-winding-visible');
-            playTone(340 + idx * 95, 580 + idx * 110, 0.11, 'sine', 0.14, 0);
-         playTone(680 + idx * 110, 880 + idx * 120, 0.07, 'triangle', 0.06, 0.04);
-          }, idx * 220);
-        });
-      }
+      const popupAudio = new Audio('popup.mp3');
+   popupAudio.preload = 'auto';
+
+   function playPopupSound() {
+     try {
+       const sfx = popupAudio.cloneNode();
+       sfx.volume = 0.75;
+       sfx.play().catch(function (err) {
+         console.log('Audio popup gagal diputar:', err);
+       });
+     } catch (err) {
+       console.log('Audio popup gagal diputar:', err);
+     }
+   }
+
+   function revealWindingTimeline() {
+     if (windingRevealed) return;
+     windingRevealed = true;
+     windingNodes.forEach(function (node, idx) {
+       setTimeout(function () {
+         node.classList.add('is-winding-visible');
+         playPopupSound();
+       }, idx * 220);
+     });
+   }
 
       const prizeSection = document.getElementById('prize-section');
       const prizeCounter = document.getElementById('prizeMoneyCounter');
@@ -1519,14 +1544,12 @@ function playShutterSound() {
       }
 
 // Putar suara pop saat bubble Rundown diklik/disentuh
-      windingNodes.forEach(function (node, idx) {
-        node.style.cursor = 'pointer';
-        node.addEventListener('click', function () {
-          playTone(340 + idx * 95, 580 + idx * 110, 0.11, 'sine', 0.14, 0);
-          playTone(680 + idx * 110, 880 + idx * 120, 0.07, 'triangle', 0.06, 0.04);
-        });
-      });
-
+   windingNodes.forEach(function (node) {
+     node.style.cursor = 'pointer';
+     node.addEventListener('click', function () {
+       playPopupSound();
+     });
+   });
      function runPrizeCounter() {
      if (!prizeCounter || prizeAnimated) return;
      prizeAnimated = true;
